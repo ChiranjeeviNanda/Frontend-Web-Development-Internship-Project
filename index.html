@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>The Wanderer Atlas</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<script src="https://unpkg.com/lucide@latest"></script>
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body class="bg-slate-50 min-h-screen font-sans">
+		<header
+			class="hero-bg h-[50vh] flex items-center justify-center text-center"
+		>
+			<div class="text-white">
+				<h1 class="text-4xl sm:text-6xl font-extrabold tracking-wide">
+					The Wanderer Atlas
+				</h1>
+				<p class="text-lg sm:text-xl mt-2 font-medium">
+					Your guide to the world's most beautiful destinations.
+				</p>
+			</div>
+		</header>
+
+		<main class="container mx-auto px-4 -mt-14 relative z-20 max-w-5xl">
+			<section
+				class="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-8 w-full mx-auto"
+			>
+				<div
+					class="flex flex-col md:flex-row gap-4 items-center w-full"
+				>
+					<div class="flex w-full items-center gap-4">
+						<button
+							id="back-button"
+							class="hidden bg-gradient-to-r from-teal-500 to-cyan-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 flex-shrink-0"
+						>
+							<i data-lucide="arrow-left" class="size-6"></i>
+						</button>
+						<input
+							type="text"
+							id="destination-input"
+							placeholder="Search a city (e.g., Paris, Tokyo)"
+							class="flex-1 p-3 md:py-3 md:px-4 rounded-full border border-gray-200 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300 w-full"
+						/>
+					</div>
+					<button
+						id="search-button"
+						class="bg-gradient-to-r from-teal-500 to-cyan-600 text-white p-3 md:py-3 md:px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 w-full md:w-auto flex-shrink-0 flex items-center justify-center gap-2"
+						aria-label="Explore"
+					>
+						<i data-lucide="search" class="size-6"></i>
+						<span class="font-bold">Explore</span>
+					</button>
+				</div>
+			</section>
+
+			<section class="space-y-8">
+				<div
+					id="loading-spinner"
+					class="hidden flex justify-center items-center py-12"
+				>
+					<i
+						data-lucide="loader-circle"
+						class="animate-spin size-10 text-teal-500"
+					></i>
+				</div>
+				<div
+					id="content-cards"
+					class="hidden grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch"
+				>
+					<div
+						id="intro-card"
+						class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 flex flex-col justify-between transition-transform transform hover:-translate-y-1.5"
+					>
+						<div>
+							<h2
+								id="intro-title"
+								class="text-2xl font-bold text-teal-700 mb-2 flex items-center gap-2"
+							>
+								<i data-lucide="info" class="size-6"></i>
+								<span>About</span>
+							</h2>
+							<p
+								id="intro-description"
+								class="text-gray-600 leading-relaxed max-h-60 overflow-y-scroll"
+							></p>
+						</div>
+					</div>
+					<div
+						id="weather-card"
+						class="bg-gradient-to-br from-cyan-600 to-teal-800 text-white rounded-2xl shadow-2xl p-8 transition-transform transform hover:-translate-y-1.5 weather-card-enhanced"
+						style="
+							--weather-bg-icon: url('https://openweathermap.org/img/wn/04n@4x.png');
+						"
+					>
+						<div class="content flex flex-col items-start h-full">
+							<div class="flex items-center gap-2 mb-4">
+								<i
+									data-lucide="map-pin"
+									class="size-5 text-teal-200"
+								></i>
+								<h2
+									id="city-name"
+									class="text-2xl font-semibold tracking-wide"
+								></h2>
+							</div>
+
+							<div
+								class="flex items-center justify-between w-full flex-grow"
+							>
+								<div class="text-left">
+									<p
+										id="temperature"
+										class="text-7xl font-extrabold text-white drop-shadow-lg"
+									></p>
+									<p
+										id="description"
+										class="text-lg font-medium capitalize text-teal-200"
+									></p>
+								</div>
+								<img
+									id="weather-icon"
+									alt="Weather icon"
+									class="size-32 drop-shadow-lg"
+								/>
+							</div>
+							<div
+								class="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-white border-opacity-20 text-sm font-medium w-full"
+							>
+								<div class="flex items-center gap-2">
+									<i
+										data-lucide="wind"
+										class="size-5 text-white"
+									></i>
+									<span>
+										Wind:
+										<span
+											id="wind-speed"
+											class="font-bold"
+										></span>
+									</span>
+								</div>
+								<div class="flex items-center gap-2">
+									<i
+										data-lucide="droplet"
+										class="size-5 text-white"
+									></i>
+									<span>
+										Humidity:
+										<span
+											id="humidity"
+											class="font-bold"
+										></span>
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div
+					id="photo-carousel-container"
+					class="hidden bg-white rounded-2xl shadow-xl p-6 sm:p-8"
+				>
+					<h2
+						class="text-2xl font-bold text-teal-700 mb-4 flex items-center gap-2"
+					>
+						<i data-lucide="camera" class="size-6"></i>
+						<span>Photos</span>
+					</h2>
+					<div class="swiper mySwiper">
+						<div class="swiper-wrapper" id="photo-carousel"></div>
+						<div class="swiper-button-prev"></div>
+						<div class="swiper-button-next"></div>
+					</div>
+				</div>
+			</section>
+			<section class="max-w-7xl mx-auto px-4 py-12">
+				<div
+					id="popular-destinations"
+					class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+				>
+					<h2
+						class="col-span-full text-2xl font-bold text-teal-700 flex items-center gap-2"
+					>
+						<i data-lucide="map" class="size-6"></i>
+						<span>Popular Destinations</span>
+					</h2>
+				</div>
+			</section>
+		</main>
+
+		<div
+			id="alert-modal"
+			class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden"
+		>
+			<div
+				class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-sm text-center"
+			>
+				<h3 class="text-xl font-bold text-red-600 mb-2">Oops!</h3>
+				<p id="alert-message" class="text-gray-700"></p>
+				<button
+					id="alert-close-btn"
+					class="mt-6 bg-teal-500 text-white font-semibold py-2 px-6 rounded-full hover:bg-teal-600 transition-colors duration-200"
+				>
+					OK
+				</button>
+			</div>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+		<script src="script.js"></script>
+		<script>
+			// Initialize Lucide icons
+			lucide.createIcons();
+		</script>
+	</body>
+</html>
