@@ -18,7 +18,7 @@ The Wanderer Atlas is a responsive web application designed to be your guide to 
 
 ## Technologies Used
 
-**HMTL**: Structures the web page.
+**HTML**: Structures the web page.
 
 **CSS**: Styles the application, utilizing Tailwind CSS for utility-first styling and a custom style.css file for unique features like the hero section and weather card effects.
 
